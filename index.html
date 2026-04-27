@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic AI Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons CSS -->
+    <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css">
+    <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/fill/style.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="light-theme">
+
+    <!-- Cursor Glow Effect -->
+    <div class="cursor-glow"></div>
+
+    <!-- Animated Loading Screen -->
+    <div id="loader" class="loader-wrapper">
+        <div class="loader-content">
+            <i class="ph ph-aperture logo-spin"></i>
+            <h1 class="loader-text">Initializing AI Core...</h1>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Parallax Background -->
+    <div id="parallax-bg" class="parallax-bg">
+        <canvas id="particle-canvas"></canvas>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container" style="display: none;">
+
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar glass-panel">
+            <div class="logo">
+                <i class="ph ph-hexagon-fill logo-icon neon-text"></i>
+                <span class="logo-text">Aura AI</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active magnetic-btn"><a href="#" data-target="dashboard"><i
+                            class="ph ph-squares-four"></i><span>Dashboard</span></a></li>
+                <li class="magnetic-btn"><a href="#" data-target="tasks"><i
+                            class="ph ph-check-circle"></i><span>Tasks</span></a></li>
+                <li class="magnetic-btn"><a href="#" data-target="calendar"><i
+                            class="ph ph-calendar-blank"></i><span>Calendar</span></a></li>
+                <li class="magnetic-btn"><a href="#" data-target="analytics"><i
+                            class="ph ph-chart-line-up"></i><span>Analytics</span></a></li>
+                <li class="magnetic-btn"><a href="#" data-target="health"><i
+                            class="ph ph-heartbeat"></i><span>Health</span></a></li>
+                <li class="magnetic-btn"><a href="#" data-target="settings"><i
+                            class="ph ph-gear"></i><span>Settings</span></a></li>
+            </ul>
+            <div class="sidebar-bottom">
+                <button class="logout-btn magnetic-btn"><i class="ph ph-sign-out"></i><span>Log Out</span></button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+
+            <!-- Top Navbar -->
+            <header class="top-nav glass-panel">
+                <div class="search-bar">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" placeholder="Ask AI or search...">
+                </div>
+                <div class="nav-actions">
+                    <button id="theme-toggle" class="icon-btn magnetic-btn"><i class="ph ph-sun"></i></button>
+                    <button class="icon-btn magnetic-btn notification-btn">
+                        <i class="ph ph-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="profile magnetic-btn">
+                        <img src="https://i.pravatar.cc/150?img=11" alt="Profile" class="profile-img">
+                        <div class="profile-info">
+                            <span class="name">Alex M.</span>
+                            <span class="role">Pro Plan</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Views Container -->
+            <div class="views-container">
+
+                <!-- DASHBOARD VIEW -->
+                <div id="dashboard-view" class="view-section active">
+                    <div class="dashboard-grid">
+
+                        <!-- 1. Welcome Section -->
+                        <section class="card welcome-card glass-panel span-6">
+                            <div class="welcome-header">
+                                <div>
+                                    <h2 id="greeting-text">Good <span id="time-of-day">Morning</span>, Alex</h2>
+                                    <p class="ai-typing" id="ai-greeting-text"></p>
+                                </div>
+                                <div class="real-time-clock">
+                                    <h3 id="clock-time">00:00</h3>
+                                    <p id="clock-date">Jan 1, 2026</p>
+                                </div>
+                            </div>
+                            <div class="ai-summary">
+                                <div class="summary-item"><i class="ph ph-check-circle neon-blue"></i> <span>3 High
+                                        priority tasks</span></div>
+                                <div class="summary-item"><i class="ph ph-calendar-event neon-purple"></i> <span>2
+                                        Meetings today</span></div>
+                                <div class="summary-item"><i class="ph ph-cloud-sun neon-cyan"></i> <span>Perfect
+                                        weather for a walk</span></div>
+                            </div>
+                        </section>
+
+                        <!-- 2. Smart Task Manager -->
+                        <section class="card task-card glass-panel span-6">
+                            <div class="card-header">
+                                <h3><i class="ph ph-list-checks"></i> Smart Tasks</h3>
+                                <button class="icon-btn magnetic-btn"><i class="ph ph-plus"></i></button>
+                            </div>
+                            <div class="task-progress">
+                                <div class="progress-text"><span>Progress</span> <span>65%</span></div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%;"></div>
+                                </div>
+                            </div>
+                            <ul class="task-list">
+                                <li class="task-item">
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" checked>
+                                        <span class="checkmark"></span>
+                                    </label>
+                                    <span class="task-name completed">Review Q3 Report</span>
+                                </li>
+                                <li class="task-item">
+                                    <label class="checkbox-container">
+                                        <input type="checkbox">
+                                        <span class="checkmark"></span>
+                                    </label>
+                                    <span class="task-name">Prepare Project Presentation</span>
+                                    <span class="task-tag urgent">Urgent</span>
+                                </li>
+                                <li class="task-item">
+                                    <label class="checkbox-container">
+                                        <input type="checkbox">
+                                        <span class="checkmark"></span>
+                                    </label>
+                                    <span class="task-name">Client Call: Design Sync</span>
+                                </li>
+                            </ul>
+                        </section>
+
+
+                        <!-- 5. Productivity Stats -->
+                        <section class="card stats-card glass-panel span-6">
+                            <div class="card-header">
+                                <h3><i class="ph ph-chart-polar"></i> Productivity Flow</h3>
+                                <select class="glass-select magnetic-btn">
+                                    <option>This Week</option>
+                                    <option>This Month</option>
+                                </select>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="productivityChart"></canvas>
+                            </div>
+                            <div class="stat-counters">
+                                <div class="stat-box">
+                                    <span class="stat-value counter" data-target="32">0</span>
+                                    <span class="stat-label">Focus Hours</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value counter" data-target="85">0</span><span
+                                        class="stat-value">%</span>
+                                    <span class="stat-label">Efficiency</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value counter" data-target="24">0</span>
+                                    <span class="stat-label">Tasks Done</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 3. Calendar & Schedule -->
+                        <section class="card calendar-card glass-panel span-3">
+                            <div class="card-header">
+                                <h3><i class="ph ph-calendar"></i> Schedule</h3>
+                            </div>
+                            <div class="mini-calendar">
+                                <div class="cal-header">
+                                    <button class="icon-btn"><i class="ph ph-caret-left"></i></button>
+                                    <span id="cal-month-year">April 2026</span>
+                                    <button class="icon-btn"><i class="ph ph-caret-right"></i></button>
+                                </div>
+                                <div class="cal-days">
+                                    <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                                </div>
+                                <div class="cal-dates">
+                                    <!-- Populated by JS -->
+                                    <span>24</span><span>25</span><span>26</span><span class="active">27</span><span
+                                        class="has-event">28</span><span>29</span><span>30</span>
+                                </div>
+                            </div>
+                            <div class="upcoming-meetings">
+                                <div class="meeting-item">
+                                    <div class="meeting-time">10:00 AM</div>
+                                    <div class="meeting-details">
+                                        <h4>Design Sync</h4>
+                                        <p>Zoom • 45m</p>
+                                    </div>
+                                </div>
+                                <div class="meeting-item">
+                                    <div class="meeting-time">2:30 PM</div>
+                                    <div class="meeting-details">
+                                        <h4>Product Review</h4>
+                                        <p>Room A • 1h</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 4. AI Chat Assistant -->
+                        <section class="card chat-card glass-panel span-3">
+                            <div class="card-header">
+                                <h3><i class="ph ph-robot"></i> AI Assistant</h3>
+                                <div class="status-dot online"></div>
+                            </div>
+
+                            <!-- Demo AI Brain -->
+                            <div class="ai-brain-container">
+                                <div class="ai-brain">
+                                    <div class="brain-core"></div>
+                                    <div class="brain-ring ring-1"></div>
+                                    <div class="brain-ring ring-2"></div>
+                                    <div class="brain-ring ring-3"></div>
+                                </div>
+                            </div>
+
+                            <div class="chat-messages" id="chat-messages" style="max-height: 100px; overflow-y: auto;">
+                                <div class="message ai">
+                                    <div class="avatar"><i class="ph ph-hexagon-fill"></i></div>
+                                    <div class="bubble">Hello! I'm Aura.</div>
+                                </div>
+                            </div>
+                            <div class="chat-input-area d">
+                                <input type="text" placeholder="Type a command..." id="chat-input">
+
+                                <button class="send-btn magnetic-btn"><i class="ph ph-paper-plane-right"></i></button>
+                            </div>
+                        </section>
+
+                        <!-- 6. Health Widget -->
+                        <section class="card health-card glass-panel span-4">
+                            <div class="card-header">
+                                <h3><i class="ph ph-heartbeat"></i> Health</h3>
+                            </div>
+                            <div class="health-grid">
+                                <div class="health-item water">
+                                    <div class="health-icon"><i class="ph ph-drop"></i></div>
+                                    <div class="health-info">
+                                        <h4>Water</h4>
+                                        <p><span class="counter" data-target="1.5">0</span>L / 2.5L</p>
+                                    </div>
+                                </div>
+                                <div class="health-item steps">
+                                    <div class="health-icon"><i class="ph ph-sneaker"></i></div>
+                                    <div class="health-info">
+                                        <h4>Steps</h4>
+                                        <p><span class="counter" data-target="6430">0</span></p>
+                                    </div>
+                                </div>
+                                <div class="health-item sleep">
+                                    <div class="health-icon"><i class="ph ph-moon"></i></div>
+                                    <div class="health-info">
+                                        <h4>Sleep</h4>
+                                        <p>7h 20m</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 7. Notes Widget -->
+                        <section class="card notes-card glass-panel span-4">
+                            <div class="card-header">
+                                <h3><i class="ph ph-note-pencil"></i> Quick Note</h3>
+                            </div>
+                            <textarea class="glass-textarea" placeholder="Type a note here..."></textarea>
+                            <div class="notes-footer">
+                                <span class="saved-status">Saved just now</span>
+                            </div>
+                        </section>
+
+                        <!-- 8. Weather Widget -->
+                        <section class="card c  weather-card glass-panel span-4">
+                            <div class="weather-main">
+                                <i class="ph ph-cloud-sun weather-icon"></i>
+                                <div class="temp"><span class="counter" data-target="22">0</span>°C</div>
+                            </div>
+                            <div class="weather-details">
+                                <h4>San Francisco</h4>
+                                <p>Partly Cloudy</p>
+                            </div>
+                            <div class="weather-extra">
+                                <span><i class="ph ph-wind"></i> 12km/h</span>
+                                <span><i class="ph ph-drop"></i> 45%</span>
+                            </div>
+                        </section>
+
+                    </div>
+                </div> <!-- End Dashboard View -->
+
+                <!-- TASKS VIEW -->
+                <div id="tasks-view" class="view-section" style="display: none;">
+                    <div class="deep-header">
+                        <h2><i class="ph ph-check-circle neon-blue"></i> Task Master</h2>
+                        <button class="icon-btn magnetic-btn primary-btn"><i class="ph ph-plus"></i> New Task</button>
+                    </div>
+                    <div class="kanban-board">
+                        <div class="kanban-col glass-panel">
+                            <h3>To Do <span class="badge">3</span></h3>
+                            <div class="kanban-card">Research Competitors <span class="task-tag urgent">High</span>
+                            </div>
+                            <div class="kanban-card">Draft UI Mockups</div>
+                            <div class="kanban-card">Client Email Follow-up</div>
+                        </div>
+                        <div class="kanban-col glass-panel">
+                            <h3>In Progress <span class="badge">2</span></h3>
+                            <div class="kanban-card">Build SPA Routing <span class="task-tag">Dev</span></div>
+                            <div class="kanban-card">Update 3D Background</div>
+                        </div>
+                        <div class="kanban-col glass-panel">
+                            <h3>Done <span class="badge">5</span></h3>
+                            <div class="kanban-card completed">Fix Calendar CSS</div>
+                            <div class="kanban-card completed">Deploy v1.2</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CALENDAR VIEW -->
+                <div id="calendar-view" class="view-section" style="display: none;">
+                    <div class="deep-header">
+                        <h2><i class="ph ph-calendar-blank neon-purple"></i> Master Calendar</h2>
+                        <div class="cal-controls">
+                            <button class="icon-btn magnetic-btn"><i class="ph ph-caret-left"></i></button>
+                            <span class="month-title">April 2026</span>
+                            <button class="icon-btn magnetic-btn"><i class="ph ph-caret-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="full-calendar glass-panel">
+                        <div class="cal-days-header">
+                            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                        </div>
+                        <div class="cal-grid-full">
+                            <!-- Populated with CSS/JS logic, placeholder below -->
+                            <div class="cal-cell empty"></div>
+                            <div class="cal-cell empty"></div>
+                            <div class="cal-cell">1</div>
+                            <div class="cal-cell">2</div>
+                            <div class="cal-cell">3</div>
+                            <div class="cal-cell">4 <div class="event-badge">Review</div>
+                            </div>
+                            <div class="cal-cell">5</div>
+                            <div class="cal-cell">6</div>
+                            <div class="cal-cell">7</div>
+                            <div class="cal-cell">8</div>
+                            <div class="cal-cell">9</div>
+                            <div class="cal-cell">10</div>
+                            <div class="cal-cell">11</div>
+                            <div class="cal-cell">12</div>
+                            <div class="cal-cell">13</div>
+                            <div class="cal-cell">14</div>
+                            <div class="cal-cell">15</div>
+                            <div class="cal-cell">16</div>
+                            <div class="cal-cell active-day">17</div>
+                            <div class="cal-cell">18 <div class="event-badge purple">Sync</div>
+                            </div>
+                            <div class="cal-cell">19</div>
+                            <div class="cal-cell">20</div>
+                            <div class="cal-cell">21</div>
+                            <div class="cal-cell">22</div>
+                            <div class="cal-cell">23</div>
+                            <div class="cal-cell">24</div>
+                            <div class="cal-cell">25</div>
+                            <div class="cal-cell">26</div>
+                            <div class="cal-cell">27</div>
+                            <div class="cal-cell">28</div>
+                            <div class="cal-cell">29</div>
+                            <div class="cal-cell">30</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ANALYTICS VIEW -->
+                <div id="analytics-view" class="view-section" style="display: none;">
+                    <div class="deep-header">
+                        <h2><i class="ph ph-chart-line-up neon-cyan"></i> Deep Analytics</h2>
+                    </div>
+                    <div class="analytics-grid">
+                        <div class="glass-panel huge-chart">
+                            <h3>Focus Trends</h3>
+                            <div
+                                style="height: 300px; display: flex; align-items: center; justify-content: center; color: var(--text-muted);">
+                                Interactive Advanced Chart Loading...
+                            </div>
+                        </div>
+                        <div class="glass-panel stat-details">
+                            <h3>Weekly Breakdown</h3>
+                            <ul>
+                                <li>Deep Work: <span>18h</span></li>
+                                <li>Meetings: <span>4h</span></li>
+                                <li>Planning: <span>2h</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HEALTH VIEW -->
+                <div id="health-view" class="view-section" style="display: none;">
+                    <div class="deep-header">
+                        <h2><i class="ph ph-heartbeat neon-blue"></i> Health Hub</h2>
+                    </div>
+                    <div class="health-deep-grid">
+                        <div class="glass-panel health-stat">
+                            <i class="ph ph-moon"></i>
+                            <h3>Sleep Quality</h3>
+                            <div class="score">85/100</div>
+                            <p>You slept 7h 20m. 2h Deep Sleep.</p>
+                        </div>
+                        <div class="glass-panel health-stat">
+                            <i class="ph ph-sneaker"></i>
+                            <h3>Activity</h3>
+                            <div class="score">12,400</div>
+                            <p>Daily steps goal reached! 🔥</p>
+                        </div>
+                        <div class="glass-panel health-stat">
+                            <i class="ph ph-drop"></i>
+                            <h3>Hydration</h3>
+                            <div class="score">2.1L</div>
+                            <p>Almost at your 2.5L goal.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SETTINGS VIEW -->
+                <div id="settings-view" class="view-section" style="display: none;">
+                    <div class="deep-header">
+                        <h2><i class="ph ph-gear text-muted"></i> System Settings</h2>
+                    </div>
+                    <div class="settings-container glass-panel">
+                        <div class="settings-group">
+                            <h3>Profile</h3>
+                            <div class="setting-row">
+                                <span>Username</span>
+                                <input type="text" value="Alex M." class="glass-input">
+                            </div>
+                            <div class="setting-row">
+                                <span>Email</span>
+                                <input type="email" value="alex@aura-ai.com" class="glass-input">
+                            </div>
+                        </div>
+                        <div class="settings-group">
+                            <h3>Preferences</h3>
+                            <div class="setting-row">
+                                <span>Notifications</span>
+                                <label class="toggle-switch"><input type="checkbox" checked><span
+                                        class="slider"></span></label>
+                            </div>
+                            <div class="setting-row">
+                                <span>Sound Effects</span>
+                                <label class="toggle-switch"><input type="checkbox"><span class="slider"></span></label>
+                            </div>
+                        </div>
+                        <button class="primary-btn">Save Changes</button>
+                    </div>
+                </div>
+
+            </div> <!-- End Views Container -->
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
